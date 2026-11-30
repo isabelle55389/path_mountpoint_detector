@@ -47,3 +47,10 @@ parent inode to compare against, and treating it as a mountpoint matches the
 intuition that the filesystem tree has to be mounted somewhere. Non-existent
 paths raise `FileNotFoundError`; paths that resolve to non-directories raise
 `NotADirectoryError`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
